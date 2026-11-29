@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurea Studio — Ultra-Luxury Residential Architecture</title>
+  <meta name="description" content="Aurea Studio designs and visualises exceptional private residences for discerning clients across the world." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#hero">
+        <img class="brand-logo" src="assets/Architectural AUREA Studio Logo.png" alt="Aurea Studio" />
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#residences">Residences</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#services">Services</a>
+        <a href="#studio">Studio</a>
+      </nav>
+      <a class="btn btn-outline btn-sm" href="#contact">Enquire</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="snap-container" id="snapContainer">
+
+    <!-- 1. Hero -->
+    <section class="snap-section" id="hero">
+      <div class="hero">
+        <div class="hero-panel hero-panel--left">
+          <div class="hero-logo">
+            <img src="assets/Architectural AUREA Studio Logo.png" alt="Aurea Studio" />
+          </div>
+        </div>
+        <div class="hero-image" style="background-image:url('assets/hero_image.jpg');">
+          <p class="hero-eyebrow">Ultra-Luxury Residential Architecture</p>
+        </div>
+      </div>
+      <div class="hero-bottom-bar">
+        <span class="hero-bottom-label">Scroll to explore</span>
+        <span class="hero-bottom-rule"></span>
+        <span class="hero-bottom-count">01 / 07</span>
+      </div>
+    </section>
+
+    <!-- 2. Intro — photo behind, sketch across middle + right, white paper text panel left -->
+    <section class="snap-section" id="intro">
+      <!-- Layer 1: the real photograph -->
+      <div class="intro-photo" style="background-image:url('assets/second section.jpg');"></div>
+
+      <!-- Layer 2: sketch overlay — middle and right thirds; left stays paper -->
+      <div class="intro-sketch-wrap">
+        <!-- Panel 0: white paper with all text -->
+        <div class="sketch-panel sketch-panel--paper" data-index="0">
+          <div class="panel-content">
+            <span class="panel-rule"></span>
+            <p class="eyebrow">Est. 2015 — Johannesburg</p>
+            <h2>We design homes that are felt before they are seen.</h2>
+            <p class="panel-sub">Private residences of rare distinction — conceived with rigour, realised with craft, built to endure beyond a lifetime.</p>
+          </div>
+        </div>
+        <!-- Panel 1: graphite sketch (middle) -->
+        <div class="sketch-panel sketch-panel--sketch" data-index="1">
+        </div>
+        <!-- Panel 2: open sketch — completes the drawing on the right -->
+        <div class="sketch-panel sketch-panel--sketch" data-index="2">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Residence — sketch left + middle, paper right, photo behind -->
+    <section class="snap-section section-featured" id="residences">
+      <div class="featured-bg" style="background-image:url('assets/third_section.jpg');"></div>
+      <div class="featured-panels">
+        <div class="f-panel f-panel--sketch" data-index="0"></div>
+        <div class="f-panel f-panel--sketch" data-index="1"></div>
+        <div class="f-panel f-panel--paper" data-index="2">
+          <div class="panel-content">
+            <span class="panel-rule"></span>
+            <p class="eyebrow">Featured residence — 2024</p>
+            <h2>The Silvertree<br /><em>Estate</em></h2>
+            <p class="panel-sub">Constantia, Cape Town. A private 650 m² estate of stone and glass, conceived for quiet, enduring luxury.</p>
+          </div>
+        </div>
+      </div>
+      <a class="featured-reveal-cta" href="#portfolio">View projects →</a>
+    </section>
+
+    <!-- 4. Portfolio — chapter four: an editorial contact sheet -->
+    <section class="snap-section section-portfolio" id="portfolio">
+      <div class="portfolio-scroller">
+        <div class="portfolio-track">
+
+          <article class="portfolio-project is-active" data-project="01">
+            <div class="project-sheet">
+              <span class="project-watermark">01</span>
+              <div class="project-sheet-top">
+                <span class="panel-rule"></span>
+                <p class="eyebrow">Chapter four — selected residences</p>
+                <span class="project-count">01 / 06</span>
+              </div>
+              <div class="project-details">
+                <h3>Clifftop Villa</h3>
+                <p class="project-description">A cliffside composition of stone, glass and shadow, shaped around the horizon and the rhythm of coastal light.</p>
+                <dl class="project-meta">
+                  <div><dt>Location</dt><dd>Clifton, Cape Town</dd></div>
+                  <div><dt>Typology</dt><dd>Private residence</dd></div>
+                  <div><dt>Completed</dt><dd>2023</dd></div>
+                </dl>
+              </div>
+              <p class="project-cue">Scroll for the next residence <span>↓</span></p>
+            </div>
+            <div class="project-contact">
+              <div class="project-image project-image--main" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=900&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80');"></div>
+            </div>
+          </article>
+
+          <article class="portfolio-project" data-project="02">
+            <div class="project-sheet">
+              <span class="project-watermark">02</span>
+              <div class="project-sheet-top">
+                <span class="panel-rule"></span>
+                <p class="eyebrow">Chapter four — selected residences</p>
+                <span class="project-count">02 / 06</span>
+              </div>
+              <div class="project-details">
+                <h3>The Glass House</h3>
+                <p class="project-description">A transparent urban pavilion where structure recedes, and light and landscape become the principal materials.</p>
+                <dl class="project-meta">
+                  <div><dt>Location</dt><dd>Sandton, Johannesburg</dd></div>
+                  <div><dt>Typology</dt><dd>Residence &amp; studio</dd></div>
+                  <div><dt>Completed</dt><dd>2024</dd></div>
+                </dl>
+              </div>
+              <p class="project-cue">Scroll for the next residence <span>↓</span></p>
+            </div>
+            <div class="project-contact">
+              <div class="project-image project-image--main" style="background-image:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80');"></div>
+            </div>
+          </article>
+
+          <article class="portfolio-project" data-project="03">
+            <div class="project-sheet">
+              <span class="project-watermark">03</span>
+              <div class="project-sheet-top">
+                <span class="panel-rule"></span>
+                <p class="eyebrow">Chapter four — selected residences</p>
+                <span class="project-count">03 / 06</span>
+              </div>
+              <div class="project-details">
+                <h3>Waterfall Manor</h3>
+                <p class="project-description">A quiet family estate organised around water, sheltered courtyards and one long view to the valley beyond.</p>
+                <dl class="project-meta">
+                  <div><dt>Location</dt><dd>Midrand, Johannesburg</dd></div>
+                  <div><dt>Typology</dt><dd>Family estate</dd></div>
+                  <div><dt>Completed</dt><dd>2022</dd></div>
+                </dl>
+              </div>
+              <p class="project-cue">Scroll for the next residence <span>↓</span></p>
+            </div>
+            <div class="project-contact">
+              <div class="project-image project-image--main" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80');"></div>
+            </div>
+          </article>
+
+          <article class="portfolio-project" data-project="04">
+            <div class="project-sheet">
+              <span class="project-watermark">04</span>
+              <div class="project-sheet-top">
+                <span class="panel-rule"></span>
+                <p class="eyebrow">Chapter four — selected residences</p>
+                <span class="project-count">04 / 06</span>
+              </div>
+              <div class="project-details">
+                <h3>Dune House</h3>
+                <p class="project-description">A low-slung coastal home of sand-toned concrete and warm timber, built to sit quietly among the dunes.</p>
+                <dl class="project-meta">
+                  <div><dt>Location</dt><dd>Plettenberg Bay</dd></div>
+                  <div><dt>Typology</dt><dd>Coastal residence</dd></div>
+                  <div><dt>Completed</dt><dd>2024</dd></div>
+                </dl>
+              </div>
+              <p class="project-cue">Scroll for the next residence <span>↓</span></p>
+            </div>
+            <div class="project-contact">
+              <div class="project-image project-image--main" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1400&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80');"></div>
+            </div>
+          </article>
+
+          <article class="portfolio-project" data-project="05">
+            <div class="project-sheet">
+              <span class="project-watermark">05</span>
+              <div class="project-sheet-top">
+                <span class="panel-rule"></span>
+                <p class="eyebrow">Chapter four — selected residences</p>
+                <span class="project-count">05 / 06</span>
+              </div>
+              <div class="project-details">
+                <h3>Ridge Pavilion</h3>
+                <p class="project-description">A hillside pavilion that steps with the land, balancing solid masonry against long, uninterrupted views.</p>
+                <dl class="project-meta">
+                  <div><dt>Location</dt><dd>Franschhoek</dd></div>
+                  <div><dt>Typology</dt><dd>Wine estate residence</dd></div>
+                  <div><dt>Completed</dt><dd>2021</dd></div>
+                </dl>
+              </div>
+              <p class="project-cue">Scroll for the next residence <span>↓</span></p>
+            </div>
+            <div class="project-contact">
+              <div class="project-image project-image--main" style="background-image:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1400&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=900&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=80');"></div>
+            </div>
+          </article>
+
+          <article class="portfolio-project" data-project="06">
+            <div class="project-sheet">
+              <span class="project-watermark">06</span>
+              <div class="project-sheet-top">
+                <span class="panel-rule"></span>
+                <p class="eyebrow">Chapter four — selected residences</p>
+                <span class="project-count">06 / 06</span>
+              </div>
+              <div class="project-details">
+                <h3>The Pavilion</h3>
+                <p class="project-description">An urban residence conceived as a sequence of private rooms, each opening to a different garden and a different mood.</p>
+                <dl class="project-meta">
+                  <div><dt>Location</dt><dd>Camps Bay, Cape Town</dd></div>
+                  <div><dt>Typology</dt><dd>Urban residence</dd></div>
+                  <div><dt>Completed</dt><dd>2023</dd></div>
+                </dl>
+              </div>
+              <p class="project-cue">Scroll to continue <span>↓</span></p>
+            </div>
+            <div class="project-contact">
+              <div class="project-image project-image--main" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80');"></div>
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80');"></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Philosophy -->
+    <section class="snap-section section-philosophy" id="philosophy">
+      <div class="philosophy-grid">
+        <div class="philosophy-image" style="background-image:url('assets/philosophy_section.jpg');"></div>
+        <div class="philosophy-copy">
+          <p class="eyebrow">Our philosophy</p>
+          <h2 class="philosophy-title">Architecture<br />as <em>inheritance.</em></h2>
+          <p>We believe a home is not simply built — it is authored. Every decision, from site orientation to the weight of a door handle, is an act of intention.</p>
+          <p>Our process begins with listening. We immerse ourselves in how you live, what moves you, and what you wish to leave behind. Only then does a line get drawn.</p>
+          <a class="btn btn-outline-dark" href="#studio">About the studio →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Services -->
+    <section class="snap-section section-services" id="services">
+      <div class="services-bg" style="background-image:url('assets/venda_Sketch.png');"></div>
+      <div class="services-inner">
+        <div class="services-left">
+          <p class="eyebrow">What we offer</p>
+          <h2 class="services-title">A complete<br /><em>design journey.</em></h2>
+        </div>
+        <ol class="services-list">
+          <li>
+            <span class="svc-num">01</span>
+            <div><h3>Architectural Design</h3><p>Full concept-to-completion design for new private residences — from site analysis and massing through to construction documentation.</p></div>
+          </li>
+          <li>
+            <span class="svc-num">02</span>
+            <div><h3>Interior Architecture</h3><p>Spatial planning, material specification and bespoke joinery — every interior surface considered as part of the whole.</p></div>
+          </li>
+          <li>
+            <span class="svc-num">03</span>
+            <div><h3>3D Visualisation</h3><p>Photorealistic renders and cinematic animations that make the unbuilt feel present — for approvals, marketing, and planning.</p></div>
+          </li>
+          <li>
+            <span class="svc-num">04</span>
+            <div><h3>Project Management</h3><p>On-site architectural management ensuring the built work is faithful to the design — to the last detail.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Studio + Contact — one page, step-by-step enquiry -->
+    <section class="snap-section section-studio-contact" id="studio">
+      <div class="section-bg" style="background-image:url('assets/studio.png');"></div>
+      <div class="studio-contact-grid">
+
+        <!-- Studio — photograph behind, paper card on top -->
+        <div class="studio-pane">
+          <div class="studio-inner">
+            <span class="studio-watermark" aria-hidden="true">07</span>
+            <p class="eyebrow">The studio</p>
+            <blockquote class="studio-quote">
+              "We do not build for the market.<br /><em>We build for the individual."</em>
+            </blockquote>
+            <div class="studio-body">
+              <p>Aurea Studio is a Johannesburg-based architectural practice specialising exclusively in private residential work of the highest order. Founded in 2015, we have designed homes across South Africa, the Middle East and Europe — each one a direct expression of its owner's character and the land it inhabits.</p>
+              <p>Our team of eight combines deep architectural training with a background in fine art, interior design and construction management. We take on a small number of commissions each year to ensure every project receives our full attention.</p>
+            </div>
+            <div class="studio-stats">
+              <div><strong>28</strong><span>Completed residences</span></div>
+              <div><strong>11</strong><span>Countries</span></div>
+              <div><strong>4</strong><span>Design awards</span></div>
+              <div><strong>9 yrs</strong><span>In practice</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact — questionnaire side -->
+        <div class="contact-pane" id="contact">
+          <div class="contact-inner">
+            <p class="eyebrow">Begin a conversation</p>
+            <h2 class="contact-title">Tell us what<br /><em>you're dreaming of.</em></h2>
+            <div class="quiz-progress">
+              <span id="quizCount">01</span><i id="quizBar"></i><small>/ 05</small>
+            </div>
+
+            <form class="contact-form quiz" id="contactForm" novalidate>
+              <fieldset class="quiz-step is-active" data-step="0">
+                <legend class="quiz-question">What are you imagining?</legend>
+                <div class="quiz-options">
+                  <label class="quiz-option"><input type="radio" name="project" value="A new residence" /><span>A new residence</span></label>
+                  <label class="quiz-option"><input type="radio" name="project" value="A renovation" /><span>A renovation</span></label>
+                  <label class="quiz-option"><input type="radio" name="project" value="Interior architecture" /><span>Interior architecture</span></label>
+                  <label class="quiz-option"><input type="radio" name="project" value="Still exploring" /><span>Still exploring</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="quiz-step" data-step="1">
+                <legend class="quiz-question">Where in the world?</legend>
+                <input class="quiz-input" type="text" name="location" placeholder="City, suburb or region" />
+                <button class="quiz-continue" type="button">Continue →</button>
+              </fieldset>
+
+              <fieldset class="quiz-step" data-step="2">
+                <legend class="quiz-question">When would you like to begin?</legend>
+                <div class="quiz-options">
+                  <label class="quiz-option"><input type="radio" name="timing" value="Within six months" /><span>Within six months</span></label>
+                  <label class="quiz-option"><input type="radio" name="timing" value="Six to twelve months" /><span>Six to twelve months</span></label>
+                  <label class="quiz-option"><input type="radio" name="timing" value="Next year" /><span>Next year</span></label>
+                  <label class="quiz-option"><input type="radio" name="timing" value="Just exploring" /><span>Just exploring</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="quiz-step" data-step="3">
+                <legend class="quiz-question">What matters most?</legend>
+                <div class="quiz-options">
+                  <label class="quiz-option"><input type="radio" name="focus" value="Architecture" /><span>Architecture</span></label>
+                  <label class="quiz-option"><input type="radio" name="focus" value="Interiors" /><span>Interiors</span></label>
+                  <label class="quiz-option"><input type="radio" name="focus" value="Both, seamlessly" /><span>Both, seamlessly</span></label>
+                  <label class="quiz-option"><input type="radio" name="focus" value="The complete journey" /><span>The complete journey</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="quiz-step" data-step="4">
+                <legend class="quiz-question">Where can we write back to you?</legend>
+                <input class="quiz-input" type="text" name="name" placeholder="Your name" />
+                <input class="quiz-input" type="email" name="email" placeholder="Email address" />
+                <button class="btn btn-gold quiz-submit" type="submit">Send my brief →</button>
+              </fieldset>
+
+              <p class="form-note" id="formNote" role="status"></p>
+              <div class="quiz-done" id="quizDone" hidden>
+                <p class="eyebrow">Brief received</p>
+                <h3>Thank you, <span id="quizName">there</span>.</h3>
+                <p>We'll be in touch within two working days to begin the conversation.</p>
+                <button class="quiz-restart" type="button">Start again ↺</button>
+              </div>
+            </form>
+
+            <a class="contact-mail" href="mailto:hello@aureastudio.co">hello@aureastudio.co</a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <img class="footer-logo" src="assets/Architectural AUREA Studio Logo.png" alt="Aurea Studio" />
+          <nav class="footer-nav">
+            <a href="#residences">Residences</a>
+            <a href="#philosophy">Philosophy</a>
+            <a href="#services">Services</a>
+            <a href="#studio">Studio</a>
+          </nav>
+          <p class="footer-meta">© <span id="year"></span> Aurea Studio. All rights reserved.</p>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <nav class="scroll-dots" id="scrollDots" aria-label="Section navigation">
+    <button data-target="hero"       aria-label="Hero"></button>
+    <button data-target="intro"      aria-label="Intro"></button>
+    <button data-target="residences" aria-label="Featured"></button>
+    <button data-target="portfolio"  aria-label="Portfolio"></button>
+    <button data-target="philosophy" aria-label="Philosophy"></button>
+    <button data-target="services"   aria-label="Services"></button>
+    <button data-target="studio"     aria-label="Studio & contact"></button>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
