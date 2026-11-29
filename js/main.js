@@ -18,6 +18,7 @@ const brandLogo = document.querySelector('.brand-logo');
 const dotsNav   = document.getElementById('scrollDots');
 const dotBtns   = document.querySelectorAll('.scroll-dots button');
 const sections  = Array.from(document.querySelectorAll('.snap-section'));
+const isCompact = () => window.matchMedia('(max-width: 820px)').matches;
 
 // A target can be a section id or an element inside a merged section (e.g. #contact)
 function findSectionIndex(id) {
@@ -44,6 +45,33 @@ let portfolioBuffer  = 0;
 
 // --- Stack sections in fixed position ---
 function initSections() {
+  if (isCompact()) {
+    // Phones use normal document scrolling so content can breathe
+    document.body.style.height = 'auto';
+    document.body.style.overflow = '';
+    sections.forEach(sec => {
+      sec.style.position = '';
+      sec.style.inset = '';
+      sec.style.zIndex = '';
+      sec.style.transform = '';
+      sec.style.transition = '';
+      sec.classList.add('in-view');
+    });
+    // The portfolio becomes a normal vertical gallery on phones
+    if (portfolioTrack) {
+      portfolioTrack.style.transition = '';
+      portfolioTrack.style.transform = '';
+    }
+    portfolioIndex = 0;
+    portfolioProjects.forEach(project => project.classList.add('is-active'));
+
+    const pastHero = window.scrollY > 24;
+    header.classList.remove('light-section');
+    header.classList.toggle('scrolled', pastHero);
+    header.classList.toggle('on-hero', !pastHero);
+    if (brandLogo) brandLogo.classList.toggle('logo-hidden', !pastHero);
+    return;
+  }
   sections.forEach((sec, i) => {
     sec.style.position  = 'fixed';
     sec.style.inset     = '0';
@@ -60,6 +88,7 @@ function initSections() {
 
 // --- Go to a specific section ---
 function goTo(index, direction) {
+  if (isCompact()) return;
   if (animating || index === current) return;
   if (index < 0 || index >= sections.length) return;
 
@@ -182,18 +211,26 @@ dotBtns.forEach(btn => {
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', e => {
     const targetId = link.getAttribute('href').slice(1);
-    const idx = findSectionIndex(targetId);
-    if (idx !== -1) {
-      e.preventDefault();
-      goTo(idx, idx > current ? 'down' : 'up');
-      // close mobile nav if open
-      if (mainNav) {
-        navToggle.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', false);
-        mainNav.style.display = '';
-        document.body.style.overflow = 'hidden'; // keep our own lock
-        header.classList.remove('menu-open');
+    if (isCompact()) {
+      const target = document.getElementById(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior:'smooth', block:'start' });
       }
+    } else {
+      const idx = findSectionIndex(targetId);
+      if (idx !== -1) {
+        e.preventDefault();
+        goTo(idx, idx > current ? 'down' : 'up');
+      }
+    }
+    // Close the mobile menu on both layouts
+    if (mainNav && navToggle.classList.contains('open')) {
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', false);
+      mainNav.style.display = '';
+      if (!isCompact()) document.body.style.overflow = 'hidden';
+      header.classList.remove('menu-open');
     }
   });
 });
@@ -202,6 +239,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 let wheelBuffer = 0;
 const WHEEL_THRESHOLD = 50;
 window.addEventListener('wheel', e => {
+  if (isCompact()) return;
   e.preventDefault();
   if (animating) return;
 
@@ -221,6 +259,7 @@ window.addEventListener('wheel', e => {
 
 // --- Keyboard ---
 window.addEventListener('keydown', e => {
+  if (isCompact()) return;
   if (e.key === 'ArrowDown' || e.key === 'PageDown') {
     if (!advancePortfolio(1)) next();
   }
@@ -231,8 +270,12 @@ window.addEventListener('keydown', e => {
 
 // --- Touch swipe ---
 let touchStartY = 0;
-window.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, { passive:true });
+window.addEventListener('touchstart', e => {
+  if (isCompact()) return;
+  touchStartY = e.touches[0].clientY;
+}, { passive:true });
 window.addEventListener('touchend',   e => {
+  if (isCompact()) return;
   const diff = touchStartY - e.changedTouches[0].clientY;
   if (Math.abs(diff) <= 40) return;
   const direction = diff > 0 ? 1 : -1;
@@ -248,6 +291,9 @@ if (navToggle && mainNav) {
     navToggle.setAttribute('aria-expanded', open);
     mainNav.style.display = open ? 'flex' : '';
     header.classList.toggle('menu-open', open);
+    if (brandLogo) {
+      brandLogo.classList.toggle('logo-hidden', open ? false : window.scrollY <= 24);
+    }
   });
 }
 
@@ -312,6 +358,7 @@ function initPanels() {
   introPanels.forEach((panel, i) => {
     // Create a sketch overlay div for this zone
     const overlay = document.createElement('div');
+    overlay.className = 'sketch-overlay';
     overlay.style.cssText = `
       position: absolute;
       inset: 0;
@@ -330,11 +377,13 @@ function initPanels() {
 
     panel._overlay = overlay;
 
-    panel.addEventListener('mouseenter', () => {
+    function reveal() {
       overlay.style.opacity = '0';
       panel.classList.add('revealed');
       panel.style.pointerEvents = 'none';
-    });
+    }
+    panel.addEventListener('mouseenter', reveal);
+    panel.addEventListener('click', reveal);
   });
 
   introSection._panels = introPanels;
@@ -355,6 +404,7 @@ function initPanels() {
 
   fPanels.forEach((panel, i) => {
     const overlay = document.createElement('div');
+    overlay.className = 'sketch-overlay';
     overlay.style.cssText = `
       position: absolute;
       inset: 0;
@@ -505,6 +555,28 @@ if (form) {
 
   showStep(0);
 }
+
+// --- Mobile header state while scrolling naturally ---
+window.addEventListener('scroll', () => {
+  if (!isCompact()) return;
+  const pastHero = window.scrollY > 24;
+  header.classList.toggle('scrolled', pastHero);
+  header.classList.toggle('on-hero', !pastHero);
+  if (brandLogo && !header.classList.contains('menu-open')) {
+    brandLogo.classList.toggle('logo-hidden', !pastHero);
+  }
+}, { passive:true });
+
+// --- Re-stack if the breakpoint changes ---
+let wasCompact = isCompact();
+window.addEventListener('resize', () => {
+  if (isCompact() === wasCompact) return;
+  wasCompact = isCompact();
+  current = 0;
+  animating = false;
+  initSections();
+  updateUI();
+});
 
 // --- Boot ---
 initSections();
