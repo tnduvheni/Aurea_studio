@@ -9,15 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <script>
-    (function () {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var root = document.documentElement;
-      root.classList.add('hero-reveal-armed');
-      // Safety net: never leave the hero hidden if the main script fails.
-      window.setTimeout(function () { root.classList.add('hero-revealed'); }, 8000);
-    })();
-  </script>
 </head>
 <body>
 
@@ -46,21 +37,14 @@
     <!-- 1. Hero -->
     <section class="snap-section" id="hero">
       <div class="hero">
-        <div class="hero-panel hero-panel--left">
+        <div class="hero-image" style="background-image:url('assets/hero_image.jpg');"></div>
+        <div class="hero-content">
           <div class="hero-logo">
             <img src="assets/Architectural AUREA Studio Logo.png" alt="Aurea Studio" />
           </div>
-          <h1 class="hero-title">Homes with a sense of permanence.</h1>
-          <p class="hero-copy">Residential architecture, shaped around the way you live.</p>
-          <p class="hero-eyebrow">Ultra-Luxury Residential Architecture</p>
-        </div>
-        <div class="hero-image" style="background-image:url('assets/hero_image.jpg');"></div>
-      </div>
-      <div class="hero-bottom-bar">
-        <div class="hero-bottom-inner">
-          <span class="hero-bottom-label">Scroll to explore</span>
-          <span class="hero-bottom-rule"></span>
-          <span class="hero-bottom-count">01 / 07</span>
+          <a class="btn btn-gold hero-cta" href="#contact">
+            Enquire <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>

@@ -598,38 +598,6 @@ window.addEventListener('resize', () => {
   updateUI();
 });
 
-// --- Hero reveal: hold the copy until the architecture image is ready ---
-(function () {
-  const root = document.documentElement;
-  if (!root.classList.contains('hero-reveal-armed')) return;
-
-  const heroImage = document.querySelector('.hero-image');
-  if (!heroImage) {
-    root.classList.add('hero-revealed');
-    return;
-  }
-
-  const match = getComputedStyle(heroImage).backgroundImage.match(/url\(["']?(.*?)["']?\)/);
-  let scheduled = false;
-
-  function revealAfter(delay) {
-    if (scheduled) return;
-    scheduled = true;
-    window.setTimeout(() => root.classList.add('hero-revealed'), delay);
-  }
-
-  if (!match) {
-    revealAfter(0);
-    return;
-  }
-
-  const preload = new Image();
-  preload.onload  = () => revealAfter(3000);
-  preload.onerror = () => revealAfter(3000); // never leave the hero hidden
-  preload.src = match[1];
-  if (preload.complete) revealAfter(3000);
-})();
-
 // --- Boot ---
 initSections();
 updateUI();

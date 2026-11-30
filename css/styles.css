@@ -97,14 +97,14 @@ body {
   backdrop-filter:blur(14px);
   border-bottom-color:var(--line-dark);
 }
-/* Hero only — white bar across the full width */
+/* Hero only — transparent bar over the full-bleed photograph */
 .site-header.on-hero {
-  background-color:#ffffff;
-  background-image:var(--paper-texture);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border-bottom-color:var(--line-dark);
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  border-bottom-color:transparent;
 }
+.site-header.on-hero .brand-logo { filter:invert(1); }
 .header-inner {
   display:flex; align-items:center; justify-content:space-between; gap:2rem;
   padding:0 var(--pad);
@@ -145,10 +145,10 @@ body {
 .site-header .btn-outline { border-color:rgba(255,255,255,.3); color:var(--ivory); }
 .site-header.light-section .btn-outline { border-color:rgba(17,17,17,.3); color:var(--ink-soft); }
 .site-header.light-section .btn-outline:hover { background:var(--ink); color:var(--ivory); }
-.site-header.on-hero .main-nav a { color:var(--muted-ink); }
-.site-header.on-hero .main-nav a:hover { color:var(--ink-soft); }
-.site-header.on-hero .btn-outline { border-color:rgba(17,17,17,.3); color:var(--ink-soft); }
-.site-header.on-hero .btn-outline:hover { background:var(--ink); color:var(--ivory); }
+.site-header.on-hero .main-nav a { color:rgba(255,255,255,.78); }
+.site-header.on-hero .main-nav a:hover { color:#ffffff; }
+.site-header.on-hero .btn-outline { border-color:rgba(255,255,255,.45); color:#ffffff; }
+.site-header.on-hero .btn-outline:hover { background:#ffffff; color:var(--ink-soft); }
 /* Mobile menu stays dark even when the bar is light */
 .site-header.menu-open .main-nav a { color:rgba(255,255,255,.8); }
 .site-header.menu-open .main-nav a:hover { color:var(--gold); }
@@ -163,8 +163,8 @@ body {
   display:block; height:1px; width:100%; background:var(--ivory);
   position:absolute; transition:.3s ease;
 }
-.site-header.light-section .nav-toggle span,
-.site-header.on-hero .nav-toggle span { background:var(--ink); }
+.site-header.light-section .nav-toggle span { background:var(--ink); }
+.site-header.on-hero .nav-toggle span { background:var(--ivory); }
 .nav-toggle span:nth-child(1){ top:4px; }
 .nav-toggle span:nth-child(2){ top:12px; }
 .nav-toggle.open span:nth-child(1){ top:8px; transform:rotate(45deg); }
@@ -191,149 +191,51 @@ body {
 }
 
 /* ============================================================
-   1. HERO — full-width image with a paper text panel
+   1. HERO — full-bleed photograph, centred mark and invitation
    ============================================================ */
 #hero { background:var(--ink); }
-
-/* Hero reveal — the paper card stays present; its copy settles in after the image */
-#hero .hero-title,
-#hero .hero-copy,
-#hero .hero-eyebrow,
-#hero .hero-bottom-inner {
-  transition:opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1);
-}
-.hero-reveal-armed:not(.hero-revealed) #hero .hero-title,
-.hero-reveal-armed:not(.hero-revealed) #hero .hero-copy,
-.hero-reveal-armed:not(.hero-revealed) #hero .hero-eyebrow,
-.hero-reveal-armed:not(.hero-revealed) #hero .hero-bottom-inner {
-  opacity:0;
-  transform:translateY(12px);
-}
-.hero-reveal-armed.hero-revealed #hero .hero-title { transition-delay:0s; }
-.hero-reveal-armed.hero-revealed #hero .hero-copy { transition-delay:.1s; }
-.hero-reveal-armed.hero-revealed #hero .hero-eyebrow { transition-delay:.2s; }
-.hero-reveal-armed.hero-revealed #hero .hero-bottom-inner { transition-delay:.3s; }
-@media (prefers-reduced-motion: reduce) {
-  .hero-reveal-armed:not(.hero-revealed) #hero .hero-title,
-  .hero-reveal-armed:not(.hero-revealed) #hero .hero-copy,
-  .hero-reveal-armed:not(.hero-revealed) #hero .hero-eyebrow,
-  .hero-reveal-armed:not(.hero-revealed) #hero .hero-bottom-inner {
-    opacity:1; transform:none;
-  }
-}
 
 .hero {
   position:relative;
   height:100%;
   min-height:calc(100vh - var(--header-h));
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
 }
-
-/* Paper texture for the left panel */
-.hero-panel {
-  background-color:#ffffff;
-  background-image:var(--paper-texture);
-  position:relative;
-}
-
-/* Left panel — logo + all content */
-.hero-panel--left {
-  position:absolute;
-  z-index:2;
-  top:50%;
-  left:var(--pad);
-  width:min(38vw, 34rem);
-  min-height:58vh;
-  transform:translateY(-50%);
-  display:flex; flex-direction:column; justify-content:center; align-items:center;
-  text-align:center;
-  padding:clamp(2rem,4vw,4rem);
-  box-shadow:0 18px 60px rgba(0,0,0,.16);
-}
-.hero-panel--left::before {
-  content:"";
-  position:absolute; top:clamp(2rem,4vw,4rem); left:50%;
-  transform:translateX(-50%);
-  width:2rem; height:1px; background:var(--gold); opacity:.7;
-}
-
-/* Logo */
-.hero-logo { align-self:center; margin-bottom:2.5rem; }
-.hero-logo img { width:clamp(9rem,90%,15rem); height:auto; margin-inline:auto; }
-.hero-title {
-  max-width:15ch;
-  margin-inline:auto;
-  color:var(--ink-soft);
-  font-family:var(--display);
-  font-size:clamp(1.65rem,2.5vw,2.65rem);
-  line-height:1.12;
-  letter-spacing:-.035em;
-}
-.hero-copy {
-  max-width:27rem;
-  margin:1rem auto 0;
-  color:var(--muted-ink);
-  font-family:var(--sans);
-  font-size:.88rem;
-  line-height:1.7;
-}
-/* Full-bleed hero image */
 .hero-image {
-  position:absolute;
-  inset:0;
-  z-index:0;
-  width:100%;
-  height:100%;
-  background-size:cover; background-position:center;
+  position:absolute; inset:0; z-index:0;
+  background-size:cover; background-position:center 42%;
+  transform:scale(1.02);
 }
 .hero-image::after {
   content:""; position:absolute; inset:0;
-  background:linear-gradient(180deg, rgba(17,17,17,.2) 0%, transparent 45%, rgba(17,17,17,.4) 100%);
+  background:
+    radial-gradient(ellipse at center, rgba(17,17,17,.24) 0%, rgba(17,17,17,.46) 58%, rgba(17,17,17,.66) 100%),
+    linear-gradient(180deg, rgba(17,17,17,.26) 0%, transparent 35%, rgba(17,17,17,.4) 100%);
 }
-.hero-eyebrow {
-  position:relative; z-index:1;
-  width:100%;
-  margin-top:1.75rem;
-  padding-top:1.25rem;
-  border-top:1px solid var(--line-dark);
+.hero-content {
+  position:relative; z-index:2;
+  display:flex; flex-direction:column; align-items:center;
   text-align:center;
-  font-family:var(--sans);
-  font-size:.6rem;
-  letter-spacing:.28em; line-height:1.6; text-transform:uppercase;
-  color:var(--gold);
+  padding:2rem;
 }
-
-/* Matching paper bar along the bottom of the hero */
-.hero-bottom-bar {
-  position:absolute; left:0; right:0; bottom:0;
-  height:var(--header-h);
-  z-index:5;
-  background-color:#ffffff;
-  background-image:var(--paper-texture);
-  border-top:1px solid var(--line-dark);
-  display:flex; align-items:center;
-  padding:0;
-  color:var(--ink-soft);
+.hero-logo { margin:0; }
+.hero-logo img {
+  width:clamp(11rem,18vw,17rem);
+  height:auto;
+  filter:brightness(0) invert(1);
+  opacity:.96;
 }
-.hero-bottom-inner {
-  width:min(38vw, 34rem);
-  margin-left:var(--pad);
-  display:flex; align-items:center; justify-content:center;
+.hero-cta {
+  margin-top:3.25rem;
+  padding:1.05rem 2.75rem;
+  font-family:var(--display);
+  font-size:.72rem;
+  letter-spacing:.24em;
+  box-shadow:0 12px 34px rgba(0,0,0,.25);
 }
-.hero-bottom-label,
-.hero-bottom-count {
-  font-family:var(--sans);
-  font-size:.62rem; letter-spacing:.28em; text-transform:uppercase;
-  color:var(--muted-ink);
-}
-.hero-bottom-rule {
-  flex:0 1 12rem; height:1px; margin:0 1.5rem;
-  background:var(--line-dark);
-  position:relative;
-}
-.hero-bottom-rule::before {
-  content:""; position:absolute; left:0; top:0;
-  width:2.5rem; height:1px; background:var(--gold);
-}
+.hero-cta span { margin-left:.6rem; font-size:1rem; line-height:0; }
+.hero-cta:hover { transform:translateY(-2px); box-shadow:0 16px 40px rgba(0,0,0,.32); }
 
 /* ============================================================
    2. INTRO — photo behind, graphite sketch panels on top
@@ -1065,8 +967,6 @@ html.js-scroll .portfolio-project { flex:0 0 100%; height:100%; min-height:0; }
   }
   /* Never let an interrupted entrance animation hide content on mobile */
   .snap-section > *,
-  .snap-section.in-view > .hero,
-  .snap-section.in-view > .hero-bottom-bar,
   .snap-section.in-view .intro-inner,
   .snap-section.in-view .featured-cover > *,
   .snap-section.in-view .philosophy-copy > *,
@@ -1099,33 +999,18 @@ html.js-scroll .portfolio-project { flex:0 0 100%; height:100%; min-height:0; }
   .site-header.menu-open .nav-toggle span { background:var(--ivory); }
   .scroll-dots { display:none; }
 
-  /* 1. Hero — image first, paper sheet below */
+  /* 1. Hero — full-bleed image, centred logo and invitation */
   .hero {
     position:relative;
     height:auto;
-    min-height:calc(100svh - 4.5rem);
-    display:flex;
-    flex-direction:column;
+    min-height:100svh;
+    padding:5rem 1.5rem;
+    display:flex; align-items:center; justify-content:center;
   }
-  .hero-panel { order:2; min-height:auto; box-shadow:none; }
-  .hero-panel--left { position:relative; top:auto; left:auto; width:auto; min-height:0; transform:none; padding:3rem 1.5rem 3.5rem; }
-  .hero-panel--left::before { display:none; }
-  .hero-logo { margin-bottom:0; }
-  .hero-logo img { width:min(78vw,13rem); }
-  .hero-title { margin-top:1.25rem; max-width:18ch; font-size:clamp(1.55rem,7vw,2.1rem); }
-  .hero-copy { margin-top:.6rem; font-size:.82rem; }
-  .hero-image { position:relative; inset:auto; order:1; min-height:42svh; }
-  .hero-eyebrow {
-    margin-top:1.5rem;
-    padding-top:1rem;
-    font-size:.55rem;
-    letter-spacing:.2em; line-height:1.6; text-align:center;
-  }
-  .hero-bottom-bar { height:4rem; }
-  .hero-bottom-inner { width:100%; margin:0; padding:0 1.25rem; justify-content:center; }
-  .hero-bottom-label,
-  .hero-bottom-count { font-size:.55rem; letter-spacing:.18em; }
-  .hero-bottom-rule { flex:0 1 6rem; margin:0 .75rem; }
+  .hero-image { position:absolute; inset:0; background-position:center; }
+  .hero-content { width:100%; padding:0; }
+  .hero-logo img { width:min(72vw,14rem); }
+  .hero-cta { margin-top:2.5rem; padding:.95rem 2.25rem; }
 
   /* 2. Intro — stacked paper sheet and sketch studies */
   .intro-sketch-wrap {
@@ -1293,8 +1178,8 @@ html.js-scroll .portfolio-project { flex:0 0 100%; height:100%; min-height:0; }
 
 @media (max-width:480px) {
   .header-inner { padding:0 1rem; }
-  .hero-panel--left { padding:2.5rem 1.25rem 4.5rem; }
-  .hero-image { min-height:38svh; }
+  .hero-logo img { width:min(78vw,12rem); }
+  .hero-cta { margin-top:2.25rem; padding:.9rem 2rem; font-size:.66rem; }
   .sketch-panel--paper,
   .f-panel--paper { padding:2.5rem 0; }
   .project-sheet { padding:3rem 1.25rem 1.75rem; }
