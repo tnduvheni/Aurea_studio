@@ -8,8 +8,8 @@ const yr = document.getElementById('year');
 if (yr) yr.textContent = new Date().getFullYear();
 
 // --- Config ---
-// The merged studio/contact page has a dark header bar and dots on its dark side
-const LIGHT_SECTIONS = new Set(['philosophy']);
+// Light pages need the dark header treatment so text and dots stay readable
+const LIGHT_SECTIONS = new Set(['philosophy', 'portfolio']);
 const TRANSITION_MS  = 900; // must match CSS --slide-duration
 
 // --- Elements ---
@@ -46,6 +46,7 @@ let portfolioBuffer  = 0;
 // --- Stack sections in fixed position ---
 function initSections() {
   if (isCompact()) {
+    document.documentElement.classList.remove('js-scroll');
     // Phones use normal document scrolling so content can breathe
     document.body.style.height = 'auto';
     document.body.style.overflow = '';
@@ -55,6 +56,8 @@ function initSections() {
       sec.style.zIndex = '';
       sec.style.transform = '';
       sec.style.transition = '';
+      sec.style.height = '';
+      sec.style.overflow = '';
       sec.classList.add('in-view');
     });
     // The portfolio becomes a normal vertical gallery on phones
@@ -72,9 +75,12 @@ function initSections() {
     if (brandLogo) brandLogo.classList.toggle('logo-hidden', !pastHero);
     return;
   }
+  document.documentElement.classList.add('js-scroll');
   sections.forEach((sec, i) => {
     sec.style.position  = 'fixed';
     sec.style.inset     = '0';
+    sec.style.height    = '100vh';
+    sec.style.overflow  = 'hidden';
     sec.style.zIndex    = i + 1;          // higher index = on top
     sec.style.transform = i === 0
       ? 'translateY(0%)'
@@ -526,6 +532,20 @@ if (form) {
       if (note) note.textContent = 'Your name and email are needed so we can reply.';
       return;
     }
+    if (!form.elements.email.validity.valid) {
+      if (note) note.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    const answers = [
+      ['Project', form.elements.project.value],
+      ['Location', form.elements.location.value.trim()],
+      ['Timing', form.elements.timing.value],
+      ['Focus', form.elements.focus.value],
+      ['Name', form.elements.name.value.trim()],
+      ['Email', form.elements.email.value.trim()]
+    ];
+    const body = answers.map(([label, value]) => `${label}: ${value}`).join('\n');
+    window.location.href = `mailto:hello@aureastudio.co?subject=${encodeURIComponent('Aurea Studio enquiry')}&body=${encodeURIComponent(body)}`;
     steps.forEach(el => {
       el.classList.remove('is-active');
       el.setAttribute('aria-hidden', 'true');
@@ -577,6 +597,38 @@ window.addEventListener('resize', () => {
   initSections();
   updateUI();
 });
+
+// --- Hero reveal: hold the copy until the architecture image is ready ---
+(function () {
+  const root = document.documentElement;
+  if (!root.classList.contains('hero-reveal-armed')) return;
+
+  const heroImage = document.querySelector('.hero-image');
+  if (!heroImage) {
+    root.classList.add('hero-revealed');
+    return;
+  }
+
+  const match = getComputedStyle(heroImage).backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+  let scheduled = false;
+
+  function revealAfter(delay) {
+    if (scheduled) return;
+    scheduled = true;
+    window.setTimeout(() => root.classList.add('hero-revealed'), delay);
+  }
+
+  if (!match) {
+    revealAfter(0);
+    return;
+  }
+
+  const preload = new Image();
+  preload.onload  = () => revealAfter(3000);
+  preload.onerror = () => revealAfter(3000); // never leave the hero hidden
+  preload.src = match[1];
+  if (preload.complete) revealAfter(3000);
+})();
 
 // --- Boot ---
 initSections();

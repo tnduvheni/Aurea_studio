@@ -176,28 +176,56 @@ body {
    ============================================================ */
 .snap-container {
   position: relative;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow: visible;
 }
 
 /* Every section: full viewport, stacked.
    JS sets position:fixed, transform, z-index at runtime. */
 .snap-section {
   width: 100vw;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
   will-change: transform;
 }
 
 /* ============================================================
-   1. HERO — 40/60 split: paper left | image right
+   1. HERO — full-width image with a paper text panel
    ============================================================ */
 #hero { background:var(--ink); }
 
+/* Hero reveal — the paper card stays present; its copy settles in after the image */
+#hero .hero-title,
+#hero .hero-copy,
+#hero .hero-eyebrow,
+#hero .hero-bottom-inner {
+  transition:opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1);
+}
+.hero-reveal-armed:not(.hero-revealed) #hero .hero-title,
+.hero-reveal-armed:not(.hero-revealed) #hero .hero-copy,
+.hero-reveal-armed:not(.hero-revealed) #hero .hero-eyebrow,
+.hero-reveal-armed:not(.hero-revealed) #hero .hero-bottom-inner {
+  opacity:0;
+  transform:translateY(12px);
+}
+.hero-reveal-armed.hero-revealed #hero .hero-title { transition-delay:0s; }
+.hero-reveal-armed.hero-revealed #hero .hero-copy { transition-delay:.1s; }
+.hero-reveal-armed.hero-revealed #hero .hero-eyebrow { transition-delay:.2s; }
+.hero-reveal-armed.hero-revealed #hero .hero-bottom-inner { transition-delay:.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal-armed:not(.hero-revealed) #hero .hero-title,
+  .hero-reveal-armed:not(.hero-revealed) #hero .hero-copy,
+  .hero-reveal-armed:not(.hero-revealed) #hero .hero-eyebrow,
+  .hero-reveal-armed:not(.hero-revealed) #hero .hero-bottom-inner {
+    opacity:1; transform:none;
+  }
+}
+
 .hero {
-  display:grid;
-  grid-template-columns: 2fr 3fr;
-  height:calc(100% - var(--header-h));
+  position:relative;
+  height:100%;
+  min-height:calc(100vh - var(--header-h));
 }
 
 /* Paper texture for the left panel */
@@ -209,23 +237,52 @@ body {
 
 /* Left panel — logo + all content */
 .hero-panel--left {
-  display:flex; flex-direction:column; justify-content:center;
-  padding: 7rem clamp(1.5rem,3vw,3rem) 3rem;
-  box-shadow: inset -1px 0 0 rgba(0,0,0,.07), 4px 0 20px rgba(0,0,0,.12);
+  position:absolute;
+  z-index:2;
+  top:50%;
+  left:var(--pad);
+  width:min(38vw, 34rem);
+  min-height:58vh;
+  transform:translateY(-50%);
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center;
+  padding:clamp(2rem,4vw,4rem);
+  box-shadow:0 18px 60px rgba(0,0,0,.16);
 }
 .hero-panel--left::before {
   content:"";
-  position:absolute; top:2.4rem; left:clamp(1.5rem,3vw,3rem);
+  position:absolute; top:clamp(2rem,4vw,4rem); left:50%;
+  transform:translateX(-50%);
   width:2rem; height:1px; background:var(--gold); opacity:.7;
 }
 
 /* Logo */
-.hero-logo { margin-bottom:2.5rem; }
-.hero-logo img { width:clamp(9rem,90%,15rem); height:auto; }
-
-/* Hero image — right column */
+.hero-logo { align-self:center; margin-bottom:2.5rem; }
+.hero-logo img { width:clamp(9rem,90%,15rem); height:auto; margin-inline:auto; }
+.hero-title {
+  max-width:15ch;
+  margin-inline:auto;
+  color:var(--ink-soft);
+  font-family:var(--display);
+  font-size:clamp(1.65rem,2.5vw,2.65rem);
+  line-height:1.12;
+  letter-spacing:-.035em;
+}
+.hero-copy {
+  max-width:27rem;
+  margin:1rem auto 0;
+  color:var(--muted-ink);
+  font-family:var(--sans);
+  font-size:.88rem;
+  line-height:1.7;
+}
+/* Full-bleed hero image */
 .hero-image {
-  position:relative;
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
   background-size:cover; background-position:center;
 }
 .hero-image::after {
@@ -233,9 +290,16 @@ body {
   background:linear-gradient(180deg, rgba(17,17,17,.2) 0%, transparent 45%, rgba(17,17,17,.4) 100%);
 }
 .hero-eyebrow {
-  position:absolute; left:var(--pad); bottom:2.5rem; z-index:2;
-  font-size:.65rem; letter-spacing:.38em; text-transform:uppercase;
-  color:rgba(255,255,255,.75);
+  position:relative; z-index:1;
+  width:100%;
+  margin-top:1.75rem;
+  padding-top:1.25rem;
+  border-top:1px solid var(--line-dark);
+  text-align:center;
+  font-family:var(--sans);
+  font-size:.6rem;
+  letter-spacing:.28em; line-height:1.6; text-transform:uppercase;
+  color:var(--gold);
 }
 
 /* Matching paper bar along the bottom of the hero */
@@ -247,16 +311,22 @@ body {
   background-image:var(--paper-texture);
   border-top:1px solid var(--line-dark);
   display:flex; align-items:center;
-  padding:0 var(--pad);
+  padding:0;
   color:var(--ink-soft);
+}
+.hero-bottom-inner {
+  width:min(38vw, 34rem);
+  margin-left:var(--pad);
+  display:flex; align-items:center; justify-content:center;
 }
 .hero-bottom-label,
 .hero-bottom-count {
+  font-family:var(--sans);
   font-size:.62rem; letter-spacing:.28em; text-transform:uppercase;
   color:var(--muted-ink);
 }
 .hero-bottom-rule {
-  flex:1; height:1px; margin:0 2rem;
+  flex:0 1 12rem; height:1px; margin:0 1.5rem;
   background:var(--line-dark);
   position:relative;
 }
@@ -268,7 +338,7 @@ body {
 /* ============================================================
    2. INTRO — photo behind, graphite sketch panels on top
    ============================================================ */
-#intro { background: var(--ink); }
+#intro { position:relative; background: var(--ink); }
 
 .intro-photo {
   position: absolute; inset: 0;
@@ -354,9 +424,10 @@ body {
 #residences { background: var(--ink); }
 
 .section-featured {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
+  position: relative;
+  width: 100%; min-height: 100vh;
 }
+html.js-scroll .section-featured { position:absolute; inset:0; width:100%; height:100%; min-height:0; }
 
 .featured-bg {
   position: absolute; inset: 0;
@@ -472,27 +543,30 @@ body {
    4. PORTFOLIO — editorial contact sheet, one project per scroll
    ============================================================ */
 #portfolio {
-  background-color:var(--ink);
-  background-image:var(--paper-texture-dark);
+  background-color:#ffffff;
+  background-image:none;
 }
 .portfolio-scroller {
-  position:absolute; inset:0;
-  overflow:hidden;
+  position:relative;
+  overflow:visible;
 }
 .portfolio-track {
   display:flex; flex-direction:column;
-  height:100%;
+  height:auto;
   transition:transform .9s cubic-bezier(.76,0,.24,1);
   will-change:transform;
 }
 .portfolio-project {
   position:relative;
-  flex:0 0 100%; height:100%;
+  flex:0 0 auto; min-height:100vh;
   display:grid; grid-template-columns:40% 60%;
   overflow:hidden;
-  background-color:var(--charcoal);
-  background-image:var(--paper-texture-dark);
+  background-color:#ffffff;
+  background-image:none;
 }
+html.js-scroll .portfolio-scroller { position:absolute; inset:0; overflow:hidden; }
+html.js-scroll .portfolio-track { height:100%; }
+html.js-scroll .portfolio-project { flex:0 0 100%; height:100%; min-height:0; }
 .portfolio-project:nth-child(even) { grid-template-columns:60% 40%; }
 .portfolio-project:nth-child(even) .project-sheet {
   order:2;
@@ -503,7 +577,7 @@ body {
 .project-sheet {
   position:relative; z-index:2;
   background-color:#ffffff;
-  background-image:var(--paper-texture);
+  background-image:none;
   color:var(--ink-soft);
   display:flex; flex-direction:column; justify-content:space-between;
   padding:clamp(5.5rem,9vw,8.5rem) clamp(1.5rem,4vw,4rem) clamp(2rem,4vw,3.5rem);
@@ -511,10 +585,10 @@ body {
 }
 .project-watermark {
   position:absolute;
-  top:clamp(4.5rem,8vw,7rem); right:clamp(1.25rem,3vw,3rem);
+  top:clamp(3.5rem,7vw,6rem); right:clamp(1.25rem,3vw,3rem);
   font-family:var(--display); font-size:clamp(4rem,9vw,9rem);
-  font-weight:700; line-height:1;
-  color:rgba(57,54,50,.055);
+  font-weight:700; line-height:1; letter-spacing:-.04em;
+  color:rgba(57,54,50,.075);
   z-index:0; pointer-events:none;
 }
 .project-sheet > :not(.project-watermark) { position:relative; z-index:1; }
@@ -531,7 +605,7 @@ body {
   color:var(--gold);
 }
 .project-count {
-  font-family:var(--display); font-size:.72rem;
+  font-family:var(--sans); font-size:.72rem;
   letter-spacing:.12em; color:var(--muted-ink);
 }
 .project-details { max-width:31rem; }
@@ -543,7 +617,9 @@ body {
   margin-bottom:1.2rem;
 }
 .project-description {
-  font-size:.9rem; line-height:1.75;
+  font-family:var(--sans);
+  font-size:.9rem;
+  line-height:1.75; letter-spacing:0;
   color:var(--muted-ink); max-width:28rem;
 }
 .project-meta {
@@ -569,18 +645,19 @@ body {
 }
 .project-cue {
   display:flex; align-items:center; gap:.8rem;
+  font-family:var(--sans);
   font-size:.6rem; letter-spacing:.25em; text-transform:uppercase;
   color:var(--muted-ink);
 }
-.project-cue span { font-size:1rem; color:var(--gold); }
+.project-cue span { font-family:var(--display); font-size:1rem; color:var(--gold); }
 
 .project-contact {
   min-width:0;
   display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr;
   gap:clamp(.4rem,.8vw,1rem);
   padding:clamp(2rem,4vw,4rem);
-  background-color:var(--ink);
-  background-image:var(--paper-texture-dark);
+  background-color:#ffffff;
+  background-image:none;
 }
 .project-image {
   position:relative;
@@ -630,6 +707,7 @@ body {
    6. SERVICES
    ============================================================ */
 #services {
+  position:relative;
   background:var(--ink);
   display:flex; align-items:center;
 }
@@ -918,8 +996,6 @@ body {
 .snap-section > * {
   animation:none;
 }
-.snap-section.in-view > .hero,
-.snap-section.in-view > .hero-bottom-bar,
 .snap-section.in-view .intro-inner,
 .snap-section.in-view .featured-cover > *,
 .snap-section.in-view .philosophy-copy > *,
@@ -1025,25 +1101,31 @@ body {
 
   /* 1. Hero — image first, paper sheet below */
   .hero {
+    position:relative;
     height:auto;
     min-height:calc(100svh - 4.5rem);
-    grid-template-columns:1fr;
-    grid-template-rows:auto auto;
+    display:flex;
+    flex-direction:column;
   }
   .hero-panel { order:2; min-height:auto; box-shadow:none; }
-  .hero-panel--left { padding:3rem 1.5rem 4.75rem; }
+  .hero-panel--left { position:relative; top:auto; left:auto; width:auto; min-height:0; transform:none; padding:3rem 1.5rem 3.5rem; }
   .hero-panel--left::before { display:none; }
   .hero-logo { margin-bottom:0; }
   .hero-logo img { width:min(78vw,13rem); }
-  .hero-image { order:1; min-height:42svh; }
+  .hero-title { margin-top:1.25rem; max-width:18ch; font-size:clamp(1.55rem,7vw,2.1rem); }
+  .hero-copy { margin-top:.6rem; font-size:.82rem; }
+  .hero-image { position:relative; inset:auto; order:1; min-height:42svh; }
   .hero-eyebrow {
-    left:1.5rem; right:1.5rem; bottom:5.5rem;
-    line-height:1.7;
+    margin-top:1.5rem;
+    padding-top:1rem;
+    font-size:.55rem;
+    letter-spacing:.2em; line-height:1.6; text-align:center;
   }
-  .hero-bottom-bar { height:4rem; padding:0 1.25rem; }
+  .hero-bottom-bar { height:4rem; }
+  .hero-bottom-inner { width:100%; margin:0; padding:0 1.25rem; justify-content:center; }
   .hero-bottom-label,
   .hero-bottom-count { font-size:.55rem; letter-spacing:.18em; }
-  .hero-bottom-rule { margin:0 1rem; }
+  .hero-bottom-rule { flex:0 1 6rem; margin:0 .75rem; }
 
   /* 2. Intro — stacked paper sheet and sketch studies */
   .intro-sketch-wrap {

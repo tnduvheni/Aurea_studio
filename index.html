@@ -9,6 +9,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var root = document.documentElement;
+      root.classList.add('hero-reveal-armed');
+      // Safety net: never leave the hero hidden if the main script fails.
+      window.setTimeout(function () { root.classList.add('hero-revealed'); }, 8000);
+    })();
+  </script>
 </head>
 <body>
 
@@ -41,15 +50,18 @@
           <div class="hero-logo">
             <img src="assets/Architectural AUREA Studio Logo.png" alt="Aurea Studio" />
           </div>
-        </div>
-        <div class="hero-image" style="background-image:url('assets/hero_image.jpg');">
+          <h1 class="hero-title">Homes with a sense of permanence.</h1>
+          <p class="hero-copy">Residential architecture, shaped around the way you live.</p>
           <p class="hero-eyebrow">Ultra-Luxury Residential Architecture</p>
         </div>
+        <div class="hero-image" style="background-image:url('assets/hero_image.jpg');"></div>
       </div>
       <div class="hero-bottom-bar">
-        <span class="hero-bottom-label">Scroll to explore</span>
-        <span class="hero-bottom-rule"></span>
-        <span class="hero-bottom-count">01 / 07</span>
+        <div class="hero-bottom-inner">
+          <span class="hero-bottom-label">Scroll to explore</span>
+          <span class="hero-bottom-rule"></span>
+          <span class="hero-bottom-count">01 / 07</span>
+        </div>
       </div>
     </section>
 
@@ -106,7 +118,7 @@
               <span class="project-watermark">01</span>
               <div class="project-sheet-top">
                 <span class="panel-rule"></span>
-                <p class="eyebrow">Chapter four — selected residences</p>
+                <p class="eyebrow">Selected residential studies</p>
                 <span class="project-count">01 / 06</span>
               </div>
               <div class="project-details">
@@ -115,7 +127,7 @@
                 <dl class="project-meta">
                   <div><dt>Location</dt><dd>Clifton, Cape Town</dd></div>
                   <div><dt>Typology</dt><dd>Private residence</dd></div>
-                  <div><dt>Completed</dt><dd>2023</dd></div>
+                  <div><dt>Study</dt><dd>Concept</dd></div>
                 </dl>
               </div>
               <p class="project-cue">Scroll for the next residence <span>↓</span></p>
@@ -132,7 +144,7 @@
               <span class="project-watermark">02</span>
               <div class="project-sheet-top">
                 <span class="panel-rule"></span>
-                <p class="eyebrow">Chapter four — selected residences</p>
+                <p class="eyebrow">Selected residential studies</p>
                 <span class="project-count">02 / 06</span>
               </div>
               <div class="project-details">
@@ -141,7 +153,7 @@
                 <dl class="project-meta">
                   <div><dt>Location</dt><dd>Sandton, Johannesburg</dd></div>
                   <div><dt>Typology</dt><dd>Residence &amp; studio</dd></div>
-                  <div><dt>Completed</dt><dd>2024</dd></div>
+                  <div><dt>Study</dt><dd>Concept</dd></div>
                 </dl>
               </div>
               <p class="project-cue">Scroll for the next residence <span>↓</span></p>
@@ -158,7 +170,7 @@
               <span class="project-watermark">03</span>
               <div class="project-sheet-top">
                 <span class="panel-rule"></span>
-                <p class="eyebrow">Chapter four — selected residences</p>
+                <p class="eyebrow">Selected residential studies</p>
                 <span class="project-count">03 / 06</span>
               </div>
               <div class="project-details">
@@ -167,7 +179,7 @@
                 <dl class="project-meta">
                   <div><dt>Location</dt><dd>Midrand, Johannesburg</dd></div>
                   <div><dt>Typology</dt><dd>Family estate</dd></div>
-                  <div><dt>Completed</dt><dd>2022</dd></div>
+                  <div><dt>Study</dt><dd>Concept</dd></div>
                 </dl>
               </div>
               <p class="project-cue">Scroll for the next residence <span>↓</span></p>
@@ -184,7 +196,7 @@
               <span class="project-watermark">04</span>
               <div class="project-sheet-top">
                 <span class="panel-rule"></span>
-                <p class="eyebrow">Chapter four — selected residences</p>
+                <p class="eyebrow">Selected residential studies</p>
                 <span class="project-count">04 / 06</span>
               </div>
               <div class="project-details">
@@ -193,7 +205,7 @@
                 <dl class="project-meta">
                   <div><dt>Location</dt><dd>Plettenberg Bay</dd></div>
                   <div><dt>Typology</dt><dd>Coastal residence</dd></div>
-                  <div><dt>Completed</dt><dd>2024</dd></div>
+                  <div><dt>Study</dt><dd>Concept</dd></div>
                 </dl>
               </div>
               <p class="project-cue">Scroll for the next residence <span>↓</span></p>
@@ -210,7 +222,7 @@
               <span class="project-watermark">05</span>
               <div class="project-sheet-top">
                 <span class="panel-rule"></span>
-                <p class="eyebrow">Chapter four — selected residences</p>
+                <p class="eyebrow">Selected residential studies</p>
                 <span class="project-count">05 / 06</span>
               </div>
               <div class="project-details">
@@ -219,7 +231,7 @@
                 <dl class="project-meta">
                   <div><dt>Location</dt><dd>Franschhoek</dd></div>
                   <div><dt>Typology</dt><dd>Wine estate residence</dd></div>
-                  <div><dt>Completed</dt><dd>2021</dd></div>
+                  <div><dt>Study</dt><dd>Concept</dd></div>
                 </dl>
               </div>
               <p class="project-cue">Scroll for the next residence <span>↓</span></p>
@@ -236,7 +248,7 @@
               <span class="project-watermark">06</span>
               <div class="project-sheet-top">
                 <span class="panel-rule"></span>
-                <p class="eyebrow">Chapter four — selected residences</p>
+                <p class="eyebrow">Selected residential studies</p>
                 <span class="project-count">06 / 06</span>
               </div>
               <div class="project-details">
@@ -245,7 +257,7 @@
                 <dl class="project-meta">
                   <div><dt>Location</dt><dd>Camps Bay, Cape Town</dd></div>
                   <div><dt>Typology</dt><dd>Urban residence</dd></div>
-                  <div><dt>Completed</dt><dd>2023</dd></div>
+                  <div><dt>Study</dt><dd>Concept</dd></div>
                 </dl>
               </div>
               <p class="project-cue">Scroll to continue <span>↓</span></p>
@@ -322,10 +334,9 @@
               <p>Our team of eight combines deep architectural training with a background in fine art, interior design and construction management. We take on a small number of commissions each year to ensure every project receives our full attention.</p>
             </div>
             <div class="studio-stats">
-              <div><strong>28</strong><span>Completed residences</span></div>
-              <div><strong>11</strong><span>Countries</span></div>
-              <div><strong>4</strong><span>Design awards</span></div>
-              <div><strong>9 yrs</strong><span>In practice</span></div>
+              <div><strong>2015</strong><span>Founded</span></div>
+              <div><strong>JHB</strong><span>Based in Johannesburg</span></div>
+              <div><strong>01</strong><span>Residential focus</span></div>
             </div>
           </div>
         </div>
@@ -380,14 +391,14 @@
                 <legend class="quiz-question">Where can we write back to you?</legend>
                 <input class="quiz-input" type="text" name="name" placeholder="Your name" />
                 <input class="quiz-input" type="email" name="email" placeholder="Email address" />
-                <button class="btn btn-gold quiz-submit" type="submit">Send my brief →</button>
+                <button class="btn btn-gold quiz-submit" type="submit">Prepare email →</button>
               </fieldset>
 
               <p class="form-note" id="formNote" role="status"></p>
               <div class="quiz-done" id="quizDone" hidden>
-                <p class="eyebrow">Brief received</p>
+                <p class="eyebrow">Email draft prepared</p>
                 <h3>Thank you, <span id="quizName">there</span>.</h3>
-                <p>We'll be in touch within two working days to begin the conversation.</p>
+                <p>Your email app should open with your brief ready to send. If it didn’t, write to us at <a href="mailto:hello@aureastudio.co">hello@aureastudio.co</a>.</p>
                 <button class="quiz-restart" type="button">Start again ↺</button>
               </div>
             </form>
